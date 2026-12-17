@@ -7,19 +7,13 @@ SkiftiTools
 
 .. This main document is in `'reStructuredText' ("rst") format
 
-.. include:: about.rst
-
-Contents
---------
 .. toctree::
-   :maxdepth: 3
-      
-   installation
-   example use
-   R tutorials
-   license
-   changes
-   
+   :maxdepth 1
+   about
+
+==================================
+Documentation under construction
+==================================
 
 Acknowledgements
 -----------------
