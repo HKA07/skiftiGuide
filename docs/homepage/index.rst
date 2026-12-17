@@ -15,7 +15,8 @@ Contents
    :maxdepth: 3
       
    installation
-   usage
+   example use
+   R tutorials
    license
    changes
    
