@@ -2,23 +2,15 @@
 Installation
 #############
 
-SkiftiTools can be used with ``Docker`` containers. ``Docker`` must be `installed
+SkiftiTools can be used with ``Docker`` containers or used within `RStudio</>`. ``Docker`` must be `installed
 <https://docs.docker.com/engine/installation/>`_.
 
 
 Once ``Docker`` has been installed on your computer, you are ready to run. 
 
-********************
-How to run the tool
-********************
-
 Pull the ``Docker`` image. Example: ::
 
     pull ashjoll/skiftitools:0.2.0
-
-Run the tool with the required data: ::
-
-    docker run –rm -v /path/to/data:/out/stats ashjoll/skiftitools:0.2.0
 
 Possible issues that might come up when running the ``Docker``: 
 
