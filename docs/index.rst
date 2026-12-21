@@ -8,8 +8,8 @@ SkiftiTools
 .. This main document is in `'reStructuredText' ("rst") format
 
 .. toctree::
-   :maxdepth 1
-   about
+   :maxdepth 2
+   about.rst
 
 ==================================
 Documentation under construction
