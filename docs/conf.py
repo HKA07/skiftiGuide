@@ -22,7 +22,7 @@ copyright = '2025, TBMC All rights reserved'
 author = 'Harri Merisaari and Hilyah Audah'
 
 # The full version, including alpha/beta/rc tags
-release = '0.0.1'
+release = '0.2.0'
 
 # -- General configuration ---------------------------------------------------
 
