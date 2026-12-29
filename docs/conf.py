@@ -18,11 +18,11 @@ sys.path.insert(0, os.path.abspath('.'))
 # -- Project information -----------------------------------------------------
 
 project = 'skiftiTools'
-copyright = '2025, TBMC All rights reserved'
+copyright = '2026, TBMC All rights reserved'
 author = 'Harri Merisaari and Hilyah Audah'
 
 # The full version, including alpha/beta/rc tags
-release = '0.0.1'
+release = '0.2.0'
 
 # -- General configuration ---------------------------------------------------
 
