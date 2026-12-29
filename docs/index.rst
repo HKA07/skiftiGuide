@@ -7,7 +7,7 @@ SkiftiTools
 
 .. This main document is in `'reStructuredText' ("rst") format
 
-.. include:: about.rst
+.. include:: homepage/about.rst
 
 Contents
 --------
