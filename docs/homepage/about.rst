@@ -4,7 +4,7 @@ SkiftiTools provides a versatile package facilitating the use of a vast amount o
 
 It is open source (https://github.com/haanme/skiftiTools), built on R-language and has easy installation from R’s CRAN package repository. In addition, it has basic functions available in Docker containers for further platform independence.
 
-.. image:: ../figure/Figure1.png
+.. image:: ../figures/Figure1.png
 
 .. note::
 
