@@ -22,9 +22,11 @@ Organize your data in `BIDS<https://bids.neuroimaging.io/index.html>` format (BI
 
 
 A. Pre-processed diffusion-weighted imaging data in BIDS format.
-=================================================================
+******************************************************************
 
-Step 1. Perform DTI fit (yield derived brain metrics) 
+
+Step 1. Perform DTI fit (yield derived brain metrics)
+=================================================================
 
 Run DTIFIT with your raw data using script_fsl_dtifit_single_shell_ols.sh 
 
@@ -37,7 +39,7 @@ Run DTIFIT with your raw data using script_fsl_dtifit_single_shell_ols.sh
 
  
 
-## STEP 1.1 example command that processes 1 participant 
+STEP 1.1 example command that processes 1 participant 
 
  
 
@@ -50,7 +52,7 @@ sh script_fsl_dtifit_single_shell_ols.sh sub-NDARDD890AYU
 ``` 
 
  
-## STEP 1.2 example command that processes several participants 
+STEP 1.2 example command that processes several participants 
 
  
 
@@ -95,15 +97,11 @@ ls $/dwi_directory
  
 
 .... etc.  
-
- 
-
 ``` 
 
  
 
 ``` 
-
 # for loop example::
 
  for file in $(ls ./dwi_directory) 
@@ -112,7 +110,8 @@ ls $/dwi_directory
  done 
  
 
-## STEP 2. Prepare the input files for the ANTs TBSS command 
+STEP 2. Prepare the input files for the ANTs TBSS command 
+==============================================================
 
 * this step prepares files that are needed as inputs for step 3 
 
@@ -120,9 +119,6 @@ ls $/dwi_directory
 
 
 ## example command that creates the input files for the ANTs TBSS docker::
-
- 
-
 ``` 
 
 sh script_prep_ants_tbss_ols.sh 
@@ -136,25 +132,28 @@ For more information on running TBSS with FSL & ANTS: TBSS Repository / FSL TBSS
  
 
 B. Starting from Diffusion Tensors
-===================================
+*************************************
 
  
 
-## STEP 1: Getting the Data 
+STEP 1: Getting the Data
+=================================================================
 
 Download shell script under Download with a shell script from `TractoInferno Dataset<https://openneuro.org/datasets/ds003900/versions/1.1.1/download>` [3] 
 
 STEP 2: Organizing the Tutorial 
+=================================================================
 
 Extract the download options for 1st three items::
 
-cat ds003900-1.1.1.sh | grep fa.nii.gz | head -3 > ds003900-1.1.1_example_for_skiftiTools.sh 
+ cat ds003900-1.1.1.sh | grep fa.nii.gz | head -3 > ds003900-1.1.1_example_for_skiftiTools.sh 
 
 Subjects that are downloaded with only their FA nifti images 
 
 .. image:: figures/fig_usage_1.png.png
 
-## STEP 3: Run ANTs TBSS on the data. 
+STEP 3: Run ANTs TBSS on the data.
+=================================================================
 
 For this specific example data, use the script tractinferno_prep_ants_tbss.sh and run it in the directory it is downloaded in. 
 
@@ -169,34 +168,33 @@ Output in the terminal should look like this:
 .. image:: ../figures/fig_usage_2.png
 
 
-## STEP 4: Check TBSS output  
+STEP 4: Check TBSS output
+=================================================================
 
 Check the output created by the ants_tbss Docker. The out_ants_tbss_enigma_ss folder: 
 
 .. image:: ../figures/fig_usage_3.png
 
-Description automatically generated 
 
-The most important folder is stats. Open it and make sure that you have the following: 
+The most important folder is stats. Open it and make sure that you have the following::
 
-FA_combined_roi_avg.csv 
-
-FA_combined_roi.csv 
-
-all_FA_skeletonised.nii.gz 
-
-mean_FA_skeleton_mask.nii.gz 
+ FA_combined_roi_avg.csv 
+ 
+ FA_combined_roi.csv 
+ 
+ all_FA_skeletonised.nii.gz 
+ 
+ mean_FA_skeleton_mask.nii.gz 
 
 If any of these files are missing, re-run the Docker, or debug to see what went wrong. 
 
 
-## STEP 5: Run skiftiTools  
+STEP 5: Run skiftiTools  
+=================================================================
 
-Rename the out_ants_tbss_enigma_ss to tbss to keep the directory structure clean. 
+Rename the out_ants_tbss_enigma_ss to tbss to keep the directory structure clean. Run the following command in the directory above the tbss folder:
 
 Run::
-Run the following command in the directory above the tbss folder:: 
-
  docker run --rm -v $(pwd):/data -it ashjoll/skiftitools:0.1.1 --path /data --outputpath /data/results --TBSSsubfolder tbss --scalar FA --name test 
 
 To understand what each flag is doing, you can run:: 
@@ -207,29 +205,31 @@ The skifti data file will be in the results folder, named test_FA_Skiftidata.txt
  
 
 C. Starting from TBSS processed skeletonised data
-==================================================
- 
+****************************************************
 
-STEP 1: Getting the data 
+STEP 1: Getting the data
+=================================================================
 
 We created TBSS skeletons from the TractoInferno Dataset as used in Tutorial B. 
 
-Make sure to have at least the following files in the stats folder: 
-
-/stats/all_FA_skeletonised.nii.gz 
-
-/stats/mean_FA_skeleton_mask.nii.gz 
+Make sure to have at least the following files in the stats folder:: 
+ 
+ /stats/all_FA_skeletonised.nii.gz 
+ 
+ /stats/mean_FA_skeleton_mask.nii.gz 
 
 STEP 2: Create subject selection file 
+=================================================================
 
 Run make_subject_list.sh to create a text file that contains the subject IDs. 
 
 STEP 3: Run skiftiTools 
+=================================================================
 
-Run the docker command: 
+Run the ``Docker`` command:: 
 
-docker run --rm -v /path/to/tbss/data/:/data ashjoll/skiftitools:0.2.0 --path /data --outputpath /data/results --TBSSsubfolder tbss --subjectsfile /data/subject_list.txt --scalars FA --name test --writemaskcoordinates Yes 
+ docker run --rm -v /path/to/tbss/data/:/data ashjoll/skiftitools:0.2.0 --path /data --outputpath /data/results --TBSSsubfolder tbss --subjectsfile /data/subject_list.txt --scalars FA --name test --writemaskcoordinates Yes 
 
-To understand what each flag is doing, run: 
+To understand what each flag is doing, run::
 
-docker run --rm ashjoll/skiftitools:0.2.0 -h 
+ docker run --rm ashjoll/skiftitools:0.2.0 -h 
