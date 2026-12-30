@@ -6,7 +6,7 @@ Example Usage
 SkiftiTools is a containerised software for creating tabular subject-per-row voxel-wise neuroimaging data, and an accompanying R package for reading, writing, transforming, and converting these files. This page provides an example workflow using diffusion tensor imaging tract-based spatial statistics (TBSS) data, but it is important to note that skiftiTools is generalisable and also works for other (non-TBSS) neuroimaging data.
 
 
-On this page, we describe how to go step-by-step from pre-processed diffusion-weighted imaging data to tabular (skifti) data, using the skiftiTools Docker container. This can alternatively be done using the skiftiTools R library - for more information, proceed to the R Tutorials section, specifically tutorial 1. 
+On this page, we describe how to go step-by-step from pre-processed diffusion-weighted imaging data to tabular (skifti) data, using the skiftiTools Docker container. This can alternatively be done using the skiftiTools R library - for more information, proceed to the :doc:`R Tutorials` section, specifically Tutorial 1. 
 
 
 Depending on users’ level of experience with TBSS data, we provide three different starting points below:
@@ -166,14 +166,14 @@ Then, run the following ``Docker`` command, but make sure that you are using mem
 
 Output in the terminal should look like this: 
 
-.. image:: figures/fig_usage_2.png
+.. image:: ../figures/fig_usage_2.png
 
 
 ## STEP 4: Check TBSS output  
 
 Check the output created by the ants_tbss Docker. The out_ants_tbss_enigma_ss folder: 
 
-.. image:: figures/fig_usage_3.png
+.. image:: ../figures/fig_usage_3.png
 
 Description automatically generated 
 
@@ -194,42 +194,20 @@ If any of these files are missing, re-run the Docker, or debug to see what went 
 
 Rename the out_ants_tbss_enigma_ss to tbss to keep the directory structure clean. 
 
-Run run the following command in the directory above the tbss folder: 
+Run::
+Run the following command in the directory above the tbss folder:: 
 
-docker run --rm -v $(pwd):/data -it ashjoll/skiftitools:0.1.1 --path /data --outputpath /data/results --TBSSsubfolder tbss --scalar FA --name test 
+ docker run --rm -v $(pwd):/data -it ashjoll/skiftitools:0.1.1 --path /data --outputpath /data/results --TBSSsubfolder tbss --scalar FA --name test 
 
-To understand what each flag is doing, you can run: 
+To understand what each flag is doing, you can run:: 
 
-docker run --rm ashjoll/skiftitools:0.1.1 -h 
+ docker run --rm ashjoll/skiftitools:0.1.1 -h 
 
 The skifti data file will be in the results folder, named test_FA_Skiftidata.txt. 
-
-Although this file contains only 3 subjects, it can still be difficult to open in Excel/Numbers, etc, due to a lot of data. You can open it in R Studio with the following code: 
-
-library(data.table) 
-
-skifti <- fread("/path/to/text/file", header = FALSE, skip = 8) 
-
-(The first few lines in the text file will have metadata that we don’t need, hence skip = 8). 
-
-colnames(skifti) <- c("SubjectID", paste0("V", 1:(ncol(skifti)-1))) 
-
-The tabular data should look like this: 
-
-A screenshot of a graph
-
-Description automatically generated 
-
-The picture does not display all the columns; there will be many. The V1, V2, V3… are the mean FA in each white matter ROI for each subject. 
-
-STEP 6: Statistics ready data 
-
-Perform any kind of complex statistical analysis using this dataset. 
-
  
 
-Starting from TBSS processed skeletonized data (current B until step 5) 
-
+C. Starting from TBSS processed skeletonised data
+==================================================
  
 
 STEP 1: Getting the data 
