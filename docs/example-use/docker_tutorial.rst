@@ -12,11 +12,11 @@ On this page, we describe how to go step-by-step from pre-processed diffusion-we
 Depending on users’ level of experience with TBSS data, we provide three different starting points below:
 
 
-A. Pre-processed diffusion-weighted imaging data in BIDS format.
+**A. Pre-processed diffusion-weighted imaging data in BIDS format.**
 
-B. Diffusion tensors (e.g., an FA map per subject).
+**B. Diffusion tensors (e.g., an FA map per subject).**
 
-C. TBSS skeleton data (e.g., the 4D subject-per-volume all_FA_skeletonised.nii.gz). This is the data which is immediately ready for skiftiTools.
+**C. TBSS skeleton data (e.g., the 4D subject-per-volume all_FA_skeletonised.nii.gz).** This is the data which is immediately ready for skiftiTools.
 
 Organize your data in `BIDS<https://bids.neuroimaging.io/index.html>` format (BIDS), for example: `Sample Dataset BIDS<https://openneuro.org/datasets/ds004097/versions/1.0.1>` 
 
@@ -54,7 +54,7 @@ sh script_fsl_dtifit_single_shell_ols.sh sub-NDARDD890AYU
 
  
 
-### Note: you will need to edit script 'script_prep_ants_tbss_ols.sh' the sections that need modfications are tagged with " # USER ... " 
+.. Note: you will need to edit script 'script_prep_ants_tbss_ols.sh' the sections that need modfications are tagged with " # USER ... " 
 
  
 
@@ -62,7 +62,7 @@ sh script_fsl_dtifit_single_shell_ols.sh sub-NDARDD890AYU
 
 ``` 
 
-In this example the "$/dwi_directory" should contain directories that carry the subject ID's. For example in a BIDS formatted directory structure 
+In this example the "$/dwi_directory" should contain directories that carry the subject ID's. For example in a BIDS formatted directory structure::
 
  
 
@@ -104,49 +104,22 @@ ls $/dwi_directory
 
 ``` 
 
-# for loop example 
+# for loop example::
 
- 
-
-for file in $(ls ./dwi_directory) 
-
- 
-
-do 
-
- 
-
-sh script_fsl_dtifit_single_shell_ols.sh $file 
-
- 
-
-done 
-
- 
-
- 
-
+ for file in $(ls ./dwi_directory) 
+ do 
+  sh script_fsl_dtifit_single_shell_ols.sh $file 
+ done 
  
 
 ## STEP 2. Prepare the input files for the ANTs TBSS command 
-
- 
 
 * this step prepares files that are needed as inputs for step 3 
 
 * this is done by listing the files from the standard output  
 
- 
 
-##  
-
- 
-
- 
-
- 
-
-## example command that creates the input files for the ANTs TBSS docker 
+## example command that creates the input files for the ANTs TBSS docker::
 
  
 
@@ -173,32 +146,34 @@ Download shell script under Download with a shell script from `TractoInferno Dat
 
 STEP 2: Organizing the Tutorial 
 
-Extract the download options for 1st three items 
+Extract the download options for 1st three items::
 
 cat ds003900-1.1.1.sh | grep fa.nii.gz | head -3 > ds003900-1.1.1_example_for_skiftiTools.sh 
 
-Subjects that are downloaded with only their FA nifti images: 
+Subjects that are downloaded with only their FA nifti images 
 
-.. image:: figures/fig_usage_1.png
+.. image:: figures/fig_usage_1.png.png
 
 ## STEP 3: Run ANTs TBSS on the data. 
 
 For this specific example data, use the script tractinferno_prep_ants_tbss.sh and run it in the directory it is downloaded in. 
 
-Then, run the following Docker command, but make sure that you are using memory capacity based on the machine it is running on. ANTs registration is very memory-intensive and the antsRegistrationSyNQuick.sh process can be force killed. It is safer to use flags with the following parameters, although it might run a little slower because of single-threaded processing: --cpus="1" --memory="4g" --ncpu 1 
+Then, run the following ``Docker`` command, but make sure that you are using memory capacity based on the machine it is running on. ANTs registration is very memory-intensive and the antsRegistrationSyNQuick.sh process can be force killed. It is safer to use flags with the following parameters, although it might run a little slower because of single-threaded processing::
 
-docker run -it --cpus="1" --memory="4g" -v $(pwd):/root/data -v $(pwd)/out_ants_tbss_enigma_ss:/root/data/out_enigma haanme/ants_tbss:0.4.2 -i /root/data/IMAGELIST_ss_docker.csv -c /root/data/CASELIST.txt --modality FA --enigma --ncpu 1 -o /root/data/out_enigma 
+ --cpus="1" --memory="4g" --ncpu 1 
+ 
+ docker run -it --cpus="1" --memory="4g" -v $(pwd):/root/data -v $(pwd)/out_ants_tbss_enigma_ss:/root/data/out_enigma haanme/ants_tbss:0.4.2 -i /root/data/IMAGELIST_ss_docker.csv -c /root/data/CASELIST.txt --modality FA --enigma --ncpu 1 -o /root/data/out_enigma 
 
 Output in the terminal should look like this: 
 
-.. image:: figures/figure
+.. image:: figures/fig_usage_2.png
 
 
 ## STEP 4: Check TBSS output  
 
 Check the output created by the ants_tbss Docker. The out_ants_tbss_enigma_ss folder: 
 
-.. image:: figures/fig_usage_2
+.. image:: figures/fig_usage_3.png
 
 Description automatically generated 
 
