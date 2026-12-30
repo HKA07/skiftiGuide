@@ -13,9 +13,9 @@ SkiftiTools
    :hidden:
    :maxdepth: 2
       
-   installation
-   example use
-   R tutorials
+   instllation/installation
+   example-use/docker_tutorial
+   R_tutorials/Overview
    license
    changes
    
