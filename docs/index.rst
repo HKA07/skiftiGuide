@@ -9,8 +9,6 @@ SkiftiTools
 
 .. include:: homepage/about.rst
 
-Contents
---------
 .. toctree::
    :maxdepth: 3
       
