@@ -3,16 +3,26 @@ Example Usage
 #############
 
 
+SkiftiTools is a containerised software for creating tabular subject-per-row voxel-wise neuroimaging data, and an accompanying R package for reading, writing, transforming, and converting these files. This page provides an example workflow using diffusion tensor imaging tract-based spatial statistics (TBSS) data, but it is important to note that skiftiTools is generalisable and also works for other (non-TBSS) neuroimaging data.
 
-To run SkiftiTools, you must have Nifti image format or tab-separated ASCII format data. SkiftiTools is most commonly used with diffusion MRI data. The following tutorial outlines how to prepare TBSS data at different entrypoints for SkiftiTools.
 
-The following tutorial is used with a model data outline in this `script` and RAWDATA. You can follow this tutorial with your own data. 
+On this page, we describe how to go step-by-step from pre-processed diffusion-weighted imaging data to tabular (skifti) data, using the skiftiTools Docker container. This can alternatively be done using the skiftiTools R library - for more information, proceed to the R Tutorials section, specifically tutorial 1. 
 
-Starting from Raw BIDS data format 
 
-Organize your data in BIDS format (BIDS), for example: Sample Dataset BIDS 
+Depending on users’ level of experience with TBSS data, we provide three different starting points below:
 
- 
+
+A. Pre-processed diffusion-weighted imaging data in BIDS format.
+
+B. Diffusion tensors (e.g., an FA map per subject).
+
+C. TBSS skeleton data (e.g., the 4D subject-per-volume all_FA_skeletonised.nii.gz). This is the data which is immediately ready for skiftiTools.
+
+Organize your data in `BIDS<https://bids.neuroimaging.io/index.html>` format (BIDS), for example: `Sample Dataset BIDS<https://openneuro.org/datasets/ds004097/versions/1.0.1>` 
+
+
+A. Pre-processed diffusion-weighted imaging data in BIDS format.
+=================================================================
 
 Step 1. Perform DTI fit (yield derived brain metrics) 
 
@@ -27,7 +37,7 @@ Run DTIFIT with your raw data using script_fsl_dtifit_single_shell_ols.sh
 
  
 
-## Step1 example command that processes 1 participant 
+## STEP 1.1 example command that processes 1 participant 
 
  
 
@@ -35,12 +45,12 @@ Run DTIFIT with your raw data using script_fsl_dtifit_single_shell_ols.sh
 
 sh script_fsl_dtifit_single_shell_ols.sh sub-NDARDD890AYU 
 
+ 
 
 ``` 
 
  
-
-## Step 1 example command that processes several participants 
+## STEP 1.2 example command that processes several participants 
 
  
 
@@ -50,21 +60,13 @@ sh script_fsl_dtifit_single_shell_ols.sh sub-NDARDD890AYU
 
 * Take special care to change the name of the input files based on your own subject naming system. Where the script says sub\*, change to a pattern matching your own ID codes.   
 
- 
-
- 
-
 ``` 
 
 In this example the "$/dwi_directory" should contain directories that carry the subject ID's. For example in a BIDS formatted directory structure 
 
  
 
- 
-
 ls $/dwi_directory 
-
- 
 
    |-sub-NDARDD890AYU 
 
@@ -126,7 +128,7 @@ done
 
  
 
-Step 2. Prepare the input files for the ANTs TBSS command 
+## STEP 2. Prepare the input files for the ANTs TBSS command 
 
  
 
@@ -156,19 +158,18 @@ sh script_prep_ants_tbss_ols.sh
 
 For more information on running TBSS with FSL & ANTS: TBSS Repository / FSL TBSS User Guide 
 
-Creation of SkiftiTools (from B or Jetro’s README) 
-
  
 
  
 
-Starting from Diffusion Tensors (current A) 
+B. Starting from Diffusion Tensors
+===================================
 
  
 
-STEP 1: Getting the Data 
+## STEP 1: Getting the Data 
 
-Download shell script under Download with a shell script from TractoInferno Dataset [3] 
+Download shell script under Download with a shell script from `TractoInferno Dataset<https://openneuro.org/datasets/ds003900/versions/1.1.1/download>` [3] 
 
 STEP 2: Organizing the Tutorial 
 
@@ -178,11 +179,9 @@ cat ds003900-1.1.1.sh | grep fa.nii.gz | head -3 > ds003900-1.1.1_example_for_sk
 
 Subjects that are downloaded with only their FA nifti images: 
 
-A close-up of a box
+.. image:: figures/fig_usage_1.png
 
-Description automatically generated 
-
-STEP 3: Run ANTs TBSS on the data. 
+## STEP 3: Run ANTs TBSS on the data. 
 
 For this specific example data, use the script tractinferno_prep_ants_tbss.sh and run it in the directory it is downloaded in. 
 
@@ -192,15 +191,14 @@ docker run -it --cpus="1" --memory="4g" -v $(pwd):/root/data -v $(pwd)/out_ants_
 
 Output in the terminal should look like this: 
 
-A screen shot of a computer
+.. image:: figures/figure
 
-Description automatically generated 
 
-STEP 4: Check TBSS output  
+## STEP 4: Check TBSS output  
 
 Check the output created by the ants_tbss Docker. The out_ants_tbss_enigma_ss folder: 
 
-A green folders with black text
+.. image:: figures/fig_usage_2
 
 Description automatically generated 
 
@@ -216,7 +214,8 @@ mean_FA_skeleton_mask.nii.gz
 
 If any of these files are missing, re-run the Docker, or debug to see what went wrong. 
 
-STEP 5: Run skiftiTools  
+
+## STEP 5: Run skiftiTools  
 
 Rename the out_ants_tbss_enigma_ss to tbss to keep the directory structure clean. 
 
