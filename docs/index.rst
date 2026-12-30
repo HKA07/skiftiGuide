@@ -10,7 +10,8 @@ SkiftiTools
 .. include:: homepage/about.rst
 
 .. toctree::
-   :maxdepth: 3
+   :hidden:
+   :maxdepth: 2
       
    installation
    example use
