@@ -41,7 +41,9 @@ Run DTIFIT with your raw data using :download:`this script <script_fsl_dtifit_si
 
 STEP 1.1 example command that processes 1 participant :download:`Script <script_fsl_dtifit_single_shell_ols.sh>`
 
- :command:`sh script_fsl_dtifit_single_shell_ols.sh sub-NDARDD890AYU`
+.. code-block:: bash
+
+ sh script_fsl_dtifit_single_shell_ols.sh sub-NDARDD890AYU`
 
  
 STEP 1.2 example command that processes several participants 
@@ -170,7 +172,7 @@ The most important folder is 📁stats. Open it and make sure that you have the 
  
  mean_FA_skeleton_mask.nii.gz 
 
-If any of these files are missing, re-run the Docker, or debug to see what went wrong. 
+If any of these files are missing, re-run the ``Docker``, or debug to see what went wrong. 
 
 
 STEP 5: Run skiftiTools  
@@ -217,8 +219,6 @@ Run the ``Docker`` command::
 
  docker run --rm -v /path/to/tbss/data/:/data ashjoll/skiftitools:0.2.0 --path /data --outputpath /data/results --TBSSsubfolder tbss --subjectsfile /data/subject_list.txt --scalars FA --name test --writemaskcoordinates Yes 
 
-To understand what each flag is doing
-
-.. Run::
+To understand what each flag is doing run::
 
  docker run --rm ashjoll/skiftitools:0.2.0 -h 
