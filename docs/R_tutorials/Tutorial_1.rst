@@ -226,7 +226,7 @@ plot_data <- read.csv("ttest.csv")
     theme(plot.background = element_blank(), panel.background = element_blank(), legend.position = "none")
  
 Save your volcano plot.
-==========================
+--------------------------------------------------------------
 
 .. code-block:: R
 
@@ -246,7 +246,7 @@ Save your volcano plot.
           legend.position = c(0.65, 0.8), legend.title = element_blank(), legend.background = element_blank()) 
  
 Save your density plot.
-========================
+--------------------------------------------------------------
 
 .. code-block:: R
   
@@ -277,7 +277,9 @@ library(RNifti)
   writeNifti(nifti_results[[5]], "log2fc.nii.gz") 
  
 Example of voxel-wise log2 fold change in the TBSS skeleton.
+--------------------------------------------------------------
 
 Computational requirements:
 * R programming is always more user-friendly when using an integrated development environment such as RStudio. Please note that, although smaller than their corresponding NIfTI files, skifti files are still quite large. The exact size depends on the number of participants/rows and voxel/columns, but is approximately 250 MB per 100 scans with a mask of 150,000 voxels. This means that simply reading the dataset into your environment at the start of your session may take quite a bit of memory, and many operations require holding a copy of the dataset in memory, too. If, for example, your study includes 500 scans, then you will need approximately 1.25 GB to read the skifti file and at least that much again to perform most operations. Most standard desktop computers will have considerably more than that, but we strongly recommend removing intermediate objects from your environment, not running simultaneous R sessions with skifti files open in each, and minimising the number of other applications running in the background to increase the amount of available memory.
 * All of the operations in this tutorial are computationally lightweight - they will run on a single CPU core with only a few GB of memory. Nevertheless, looping the statistical models over so many voxels can take a few hours. If you need your results sooner, and if you have multiple cores at your disposal, we recommend parallelising, whereby you send a few thousand voxels to each core and merge the results - this can reduce the computation time down to minutes.
+
