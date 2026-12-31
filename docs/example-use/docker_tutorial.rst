@@ -28,7 +28,7 @@ A. Pre-processed diffusion-weighted imaging data in BIDS format.
 Step 1. Perform DTI fit (yield derived brain metrics)
 =================================================================
 
-Run DTIFIT with your raw data using :download:`<..script_fsl_dtifit_single_shell_ols.sh>`
+Run DTIFIT with your raw data using :download:`this script <script_fsl_dtifit_single_shell_ols.sh>`
 
 
 * We use FSL's FDT tools to do the DTI tensor fitting 
@@ -39,7 +39,7 @@ Run DTIFIT with your raw data using :download:`<..script_fsl_dtifit_single_shell
 
  
 
-STEP 1.1 example command that processes 1 participant | Download :download:`<script_fsl_dtifit_single_shell_ols.sh>`
+STEP 1.1 example command that processes 1 participant |:download:`Script <script_fsl_dtifit_single_shell_ols.sh>`
 
 .. code-block:: bash
  sh script_fsl_dtifit_single_shell_ols.sh sub-NDARDD890AYU 
@@ -47,7 +47,7 @@ STEP 1.1 example command that processes 1 participant | Download :download:`<scr
  
 STEP 1.2 example command that processes several participants 
 
-.. Note: you will need to edit the script :download:`<script_prep_ants_tbss_ols.sh>`. The sections that need modifications are tagged with " # USER ... " 
+.. Note: you will need to edit the :download:`script <script_prep_ants_tbss_ols.sh>`. The sections that need modifications are tagged with " # USER ... " 
 
 
 * Take special care to change the name of the input files based on your own subject naming system. Where the script says sub\*, change it to a pattern matching your own data ID codes.   
@@ -107,6 +107,7 @@ STEP 2. Prepare the input files for the ANTs TBSS command
 .. code-block:: bash
  sh script_prep_ants_tbss_ols.sh 
 
+:download: `Script available here <script_prep_ants_tbss_ols.sh>`
 
 For more information on running TBSS with FSL & ANTS: TBSS Repository / FSL TBSS User Guide 
 
