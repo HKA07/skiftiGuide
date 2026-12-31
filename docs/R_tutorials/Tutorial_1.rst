@@ -1,5 +1,5 @@
 ##########################################################################
-1.	Linear models, t-tests, and generalised additive (non-linear) models.
+Linear models, t-tests, and generalised additive (non-linear) models.
 ###########################################################################
   
 This is the most common kind of analysis applied with existing tools, whereby some statistical model (almost always a generalised linear model or t-test) is applied to each voxel in the NIfTI file. In this tutorial, we will show how to apply the same kind of tests to skifti (tabular) neuroimaging data in R. The main advantage to this approach is that it is extremely flexible, and allows users to extract additional parameters from their models, and fit entirely new types of models, typically not offered in neuroimaging analysis suites; additionally, it allows model definition with standard R model syntax, and can run on any operating system without any dependencies beyond the R packages loaded in the examples. However, this can also be challenging for users new to R, and for this reason, we offer detailed code and a sample script for beginning your analysis.
