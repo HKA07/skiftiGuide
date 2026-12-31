@@ -144,10 +144,10 @@ STEP 3: Run ANTs TBSS on the data.
 
 For this specific example data, use the :download: `script <tractinferno_prep_ants_tbss.sh>` and run it in the directory it was downloaded in. 
 
-Then run the following ``Docker`` command, but make sure you use memory capacity based on the machine it is running on. ANTs registration is very memory-intensive, and the antsRegistrationSyNQuick.sh process can be force-killed. It is safer to use flags with the following parameters, although it might run a little slower because of single-threaded processing::
+Then run the following ``Docker`` command, but make sure you use memory capacity based on the machine it is running on. ANTs registration is very memory-intensive, and the antsRegistrationSyNQuick.sh process can be force-killed. It is safer to use flags with the following parameters, although it might run a little slower because of single-threaded processing :command:`--cpus="1" --memory="4g" --ncpu 1` 
 
- --cpus="1" --memory="4g" --ncpu 1 
- 
+.. code-block:: bash
+
  docker run -it --cpus="1" --memory="4g" -v $(pwd):/root/data -v $(pwd)/out_ants_tbss_enigma_ss:/root/data/out_enigma haanme/ants_tbss:0.4.2 -i /root/data/IMAGELIST_ss_docker.csv -c /root/data/CASELIST.txt --modality FA --enigma --ncpu 1 -o /root/data/out_enigma 
 
 Output in the terminal should look like this: 
