@@ -41,9 +41,7 @@ Run DTIFIT with your raw data using :download:`this script <script_fsl_dtifit_si
 
 STEP 1.1 example command that processes 1 participant :download:`Script <script_fsl_dtifit_single_shell_ols.sh>`
 
-.. code-block:: bash
-
- sh script_fsl_dtifit_single_shell_ols.sh sub-NDARDD890AYU 
+ :command:`sh script_fsl_dtifit_single_shell_ols.sh sub-NDARDD890AYU`
 
  
 STEP 1.2 example command that processes several participants 
