@@ -3,7 +3,10 @@ Linear models, t-tests, and generalised additive (non-linear) models.
 ###########################################################################
   
 This is the most common kind of analysis applied with existing tools, whereby some statistical model (almost always a generalised linear model or t-test) is applied to each voxel in the NIfTI file. In this tutorial, we will show how to apply the same kind of tests to skifti (tabular) neuroimaging data in R. The main advantage to this approach is that it is extremely flexible, and allows users to extract additional parameters from their models, and fit entirely new types of models, typically not offered in neuroimaging analysis suites; additionally, it allows model definition with standard R model syntax, and can run on any operating system without any dependencies beyond the R packages loaded in the examples. However, this can also be challenging for users new to R, and for this reason, we offer detailed code and a sample script for beginning your analysis.
-In this tutorial, our neuroimaging dataset is a TBSS white matter skeleton, where the value in each voxel represents fractional anisotropy (FA). We will apply a linear model, t-test, and generalised additive model to each voxel in the data. The sample R script accompanying this tutorial is available at https://github.com/aaron-barron/skiftiTools-Tutorials/voxelwise_statistics.R. 
+In this tutorial, our neuroimaging dataset is a TBSS white matter skeleton, where the value in each voxel represents fractional anisotropy (FA). We will apply a linear model, t-test, and generalised additive model to each voxel in the data. 
+
+The sample R script accompanying this tutorial is available at `<https://github.com/aaron-barron/skiftiTools-Tutorials/voxelwise_statistics.R.<_
+
 Start by loading the tidyverse and skiftTools R packages. Other packages can be loaded later for downstream steps.
 
 .. code-block:: R
@@ -53,6 +56,7 @@ In the resulting data object, each column represents the signal intensity or val
 You can now perform whatever statistical test in each voxel, and extract whatever parameters you like. This is not computationally demanding and will run on a standard desktop computer. However, this can take hours to run in a loop, so we recommend instead using a custom function within lapply (operating over rows instead of columns and first writing the results to a list rather than a dataframe is much more efficient in R); for further speed-up, users may optionally choose to parallelise this operation (this is not necessary, but it will get you your results sooner). We provide three examples below, with comments to explain each operation and highlight the areas users may wish to modify for their own data. These examples perform a linear model, a t-test, and a generalised additive model, respectively, where the outcome is voxel-wise FA; however, you can modify this code or write your own to perform any kind of statistical test, such as ANOVA or ANCOVA, or invert the model so that the voxel-wise brain values are independent variables and carry out logistic regression. We have included a separate tutorial to show an example of voxel-wise elastic net regression.
 
 Example 1: Linear model for FA ~ age adjusted for sex.
+=======================================================
 
 .. code-block:: R
 
@@ -91,7 +95,7 @@ Example 1: Linear model for FA ~ age adjusted for sex.
   
 The result is a dataframe with as many rows as the original mask had voxels; for each voxel, there is the β coefficient and its error, the t-statistic, p-value, and partial R2 for the term of interest in your model (in this example, age). The line of code for estimating the partial R2 does so manually, but there are many other packages with functions that support doing this automatically, including sensemakr. Users may add whatever functions they like to estimate additional model parameters. 
 
-================================
+
   Example 2: T-test for FA ~ sex.
 ================================
 
@@ -141,7 +145,7 @@ The result is a dataframe with as many rows as the original mask had voxels; for
 
 The result is a dataframe with as many rows as the original mask had voxels; for each voxel, there is the t-statistic, standard error, p-value, Cohen’s d effect size, and log2 fold-change for the t-test. Cohen’s d is estimated using the tes function from the compute.es R package, and shows one example of how tools from other packages can be incorporated into our workflow to estimate model parameters not typically available in neuroimaging analyses. The log2 fold-change will be used later in this tutorial to build a volcano plot. If you are not interested in these effect size measures for your t-test, we recommend commenting out or removing those lines of code, as it slows down the overall function.
 
-=======================================================================
+
 Example 3: Generalised additive model for FA ~ s(age) adjusted for sex
 =======================================================================
   
@@ -222,6 +226,7 @@ plot_data <- read.csv("ttest.csv")
     theme(plot.background = element_blank(), panel.background = element_blank(), legend.position = "none")
  
 Save your volcano plot.
+==========================
 
 .. code-block:: R
 
@@ -241,6 +246,7 @@ Save your volcano plot.
           legend.position = c(0.65, 0.8), legend.title = element_blank(), legend.background = element_blank()) 
  
 Save your density plot.
+========================
 
 .. code-block:: R
   
@@ -256,6 +262,7 @@ The refdata element of skifti_results should be the file path from your current 
   skifti_results$refdata <- "DTI_FA_skeleton_mask.nii.gz" #modify filepath to your mask
 
 Convert to NIfTI using Skifti2Nifti from skiftiTools.
+===========================================================
 
 .. code-block:: R
   
@@ -272,5 +279,5 @@ library(RNifti)
 Example of voxel-wise log2 fold change in the TBSS skeleton.
 
 Computational requirements:
-•	R programming is always more user-friendly when using an integrated development environment such as RStudio. Please note that, although smaller than their corresponding NIfTI files, skifti files are still quite large. The exact size depends on the number of participants/rows and voxel/columns, but is approximately 250 MB per 100 scans with a mask of 150,000 voxels. This means that simply reading the dataset into your environment at the start of your session may take quite a bit of memory, and many operations require holding a copy of the dataset in memory, too. If, for example, your study includes 500 scans, then you will need approximately 1.25 GB to read the skifti file and at least that much again to perform most operations. Most standard desktop computers will have considerably more than that, but we strongly recommend removing intermediate objects from your environment, not running simultaneous R sessions with skifti files open in each, and minimising the number of other applications running in the background to increase the amount of available memory.
-•	All of the operations in this tutorial are computationally lightweight - they will run on a single CPU core with only a few GB of memory. Nevertheless, looping the statistical models over so many voxels can take a few hours. If you need your results sooner, and if you have multiple cores at your disposal, we recommend parallelising, whereby you send a few thousand voxels to each core and merge the results - this can reduce the computation time down to minutes.
+* R programming is always more user-friendly when using an integrated development environment such as RStudio. Please note that, although smaller than their corresponding NIfTI files, skifti files are still quite large. The exact size depends on the number of participants/rows and voxel/columns, but is approximately 250 MB per 100 scans with a mask of 150,000 voxels. This means that simply reading the dataset into your environment at the start of your session may take quite a bit of memory, and many operations require holding a copy of the dataset in memory, too. If, for example, your study includes 500 scans, then you will need approximately 1.25 GB to read the skifti file and at least that much again to perform most operations. Most standard desktop computers will have considerably more than that, but we strongly recommend removing intermediate objects from your environment, not running simultaneous R sessions with skifti files open in each, and minimising the number of other applications running in the background to increase the amount of available memory.
+* All of the operations in this tutorial are computationally lightweight - they will run on a single CPU core with only a few GB of memory. Nevertheless, looping the statistical models over so many voxels can take a few hours. If you need your results sooner, and if you have multiple cores at your disposal, we recommend parallelising, whereby you send a few thousand voxels to each core and merge the results - this can reduce the computation time down to minutes.
