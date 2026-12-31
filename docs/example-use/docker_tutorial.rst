@@ -16,9 +16,9 @@ Depending on users’ level of experience with TBSS data, we provide three diffe
 
 **B. Diffusion tensors (e.g., an FA map per subject).**
 
-**C. TBSS skeleton data (e.g., the 4D subject-per-volume all_FA_skeletonised.nii.gz).** This is the data which is immediately ready for skiftiTools.
+**C. TBSS skeleton data (e.g., the 4D subject-per-volume all_FA_skeletonised.nii.gz).** (This is the data which is immediately ready for skiftiTools.)
 
-Organize your data in `BIDS<https://bids.neuroimaging.io/index.html>` format (BIDS), for example: `Sample Dataset BIDS<https://openneuro.org/datasets/ds004097/versions/1.0.1>` 
+Organise your data in `BIDS <https://bids.neuroimaging.io/index.html>`_ format (BIDS), for example: `Sample Dataset BIDS <https://openneuro.org/datasets/ds004097/versions/1.0.1>`_ 
 
 
 A. Pre-processed diffusion-weighted imaging data in BIDS format.
@@ -28,46 +28,33 @@ A. Pre-processed diffusion-weighted imaging data in BIDS format.
 Step 1. Perform DTI fit (yield derived brain metrics)
 =================================================================
 
-Run DTIFIT with your raw data using script_fsl_dtifit_single_shell_ols.sh 
+Run DTIFIT with your raw data using :download:`<..script_fsl_dtifit_single_shell_ols.sh>`
 
 
-* we use FSL's FDT tools to do the DTI tensor fitting 
+* We use FSL's FDT tools to do the DTI tensor fitting 
 
-* the data sets are only allowed to include b values \< 1500 so that ordinary least squares fit is quaranteed to work 
+* The data sets are only allowed to include b values \< 1500 so that an ordinary least squares fit is guaranteed to work 
 
-* open the script and find locations tagged with "# USER ...", modification mainly pertain to defining directories and filenaming  
-
- 
-
-STEP 1.1 example command that processes 1 participant 
+* Open the script and find locations tagged with "# USER ..."; modifications mainly pertain to defining directories and file naming  
 
  
 
-``` 
+STEP 1.1 example command that processes 1 participant | Download :download:`<script_fsl_dtifit_single_shell_ols.sh>`
 
-sh script_fsl_dtifit_single_shell_ols.sh sub-NDARDD890AYU 
-
- 
-
-``` 
+.. code-block:: bash
+ sh script_fsl_dtifit_single_shell_ols.sh sub-NDARDD890AYU 
 
  
 STEP 1.2 example command that processes several participants 
 
- 
+.. Note: you will need to edit the script :download:`<script_prep_ants_tbss_ols.sh>`. The sections that need modifications are tagged with " # USER ... " 
 
-.. Note: you will need to edit script 'script_prep_ants_tbss_ols.sh' the sections that need modfications are tagged with " # USER ... " 
 
- 
+* Take special care to change the name of the input files based on your own subject naming system. Where the script says sub\*, change it to a pattern matching your own data ID codes.   
 
-* Take special care to change the name of the input files based on your own subject naming system. Where the script says sub\*, change to a pattern matching your own ID codes.   
-
-``` 
-
-In this example the "$/dwi_directory" should contain directories that carry the subject ID's. For example in a BIDS formatted directory structure::
+In this example, the "$/dwi_directory" should contain directories that carry the subject ID's. For example, in a BIDS-formatted directory structure::
 
  
-
 ls $/dwi_directory 
 
    |-sub-NDARDD890AYU 
@@ -97,13 +84,10 @@ ls $/dwi_directory
  
 
 .... etc.  
-``` 
 
- 
+For loop example:
 
-``` 
-# for loop example::
-
+.. code-block:: bash
  for file in $(ls ./dwi_directory) 
  do 
   sh script_fsl_dtifit_single_shell_ols.sh $file 
@@ -113,17 +97,16 @@ ls $/dwi_directory
 STEP 2. Prepare the input files for the ANTs TBSS command 
 ==============================================================
 
-* this step prepares files that are needed as inputs for step 3 
+* This step prepares files that are needed as inputs for step 3 
 
-* this is done by listing the files from the standard output  
+* This is done by listing the files from the standard output  
 
 
-## example command that creates the input files for the ANTs TBSS docker::
-``` 
+## Example command that creates the input files for the ANTs TBSS ``docker``:
 
-sh script_prep_ants_tbss_ols.sh 
+.. code-block:: bash
+ sh script_prep_ants_tbss_ols.sh 
 
- 
 
 For more information on running TBSS with FSL & ANTS: TBSS Repository / FSL TBSS User Guide 
 
@@ -134,21 +117,20 @@ For more information on running TBSS with FSL & ANTS: TBSS Repository / FSL TBSS
 B. Starting from Diffusion Tensors
 *************************************
 
- 
 
 STEP 1: Getting the Data
 =================================================================
 
-Download shell script under Download with a shell script from `TractoInferno Dataset<https://openneuro.org/datasets/ds003900/versions/1.1.1/download>` [3] 
+Download the shell script under Download with a shell script from `TractoInferno Dataset <https://openneuro.org/datasets/ds003900/versions/1.1.1/download>`_ [3] 
 
-STEP 2: Organizing the Tutorial 
+STEP 2: Organising the Tutorial 
 =================================================================
 
 Extract the download options for 1st three items::
-
+.. code-block:: bash
  cat ds003900-1.1.1.sh | grep fa.nii.gz | head -3 > ds003900-1.1.1_example_for_skiftiTools.sh 
 
-Subjects that are downloaded with only their FA nifti images 
+Subjects that are downloaded with only their FA NIfTI images 
 
 .. image:: figures/fig_usage_1.png.png
 
