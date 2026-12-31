@@ -6,7 +6,7 @@ Example Usage
 SkiftiTools is a containerised software for creating tabular subject-per-row voxel-wise neuroimaging data, and an accompanying R package for reading, writing, transforming, and converting these files. This page provides an example workflow using diffusion tensor imaging tract-based spatial statistics (TBSS) data, but it is important to note that skiftiTools is generalisable and also works for other (non-TBSS) neuroimaging data.
 
 
-On this page, we describe how to go step-by-step from pre-processed diffusion-weighted imaging data to tabular (skifti) data, using the skiftiTools Docker container. This can alternatively be done using the skiftiTools R library - for more information, proceed to the :doc:`R Tutorials` section, specifically Tutorial 1. 
+On this page, we describe how to go step-by-step from pre-processed diffusion-weighted imaging data to tabular (skifti) data, using the skiftiTools ``Docker`` container. This can alternatively be done using the skiftiTools R library - for more information, proceed to the :doc:`R Tutorials` section, specifically Tutorial 1. 
 
 
 Depending on users’ level of experience with TBSS data, we provide three different starting points below:
@@ -39,7 +39,7 @@ Run DTIFIT with your raw data using :download:`this script <script_fsl_dtifit_si
 
  
 
-STEP 1.1 example command that processes 1 participant |:download:`Script <script_fsl_dtifit_single_shell_ols.sh>`
+STEP 1.1 example command that processes 1 participant | :download:`Script <script_fsl_dtifit_single_shell_ols.sh>`
 
 .. code-block:: bash
  sh script_fsl_dtifit_single_shell_ols.sh sub-NDARDD890AYU 
@@ -89,8 +89,7 @@ For loop example:
 
 .. code-block:: bash
 
- for file in $(ls ./dwi_directory) 
- do 
+ for file in $(ls ./dwi_directory); do 
   sh script_fsl_dtifit_single_shell_ols.sh $file 
  done 
  
@@ -103,13 +102,13 @@ STEP 2. Prepare the input files for the ANTs TBSS command
 * This is done by listing the files from the standard output  
 
 
-## Example command that creates the input files for the ANTs TBSS ``docker``:
+#Example command that creates the input files for the ANTs TBSS ``docker``:
 
 .. code-block:: bash
 
  sh script_prep_ants_tbss_ols.sh 
 
-:download: `Script available here <script_prep_ants_tbss_ols.sh>`
+:download:`Script available here <script_prep_ants_tbss_ols.sh>`
 
 For more information on running TBSS with FSL & ANTS: `ANTS TBSS Repository <https://github.com/trislett/ants_tbss>`_ / `FSL TBSS User Guide <https://web.mit.edu/fsl_v5.0.10/fsl/doc/wiki/TBSS(2f)UserGuide.html>`_
 
@@ -137,14 +136,14 @@ Extract the download options for 1st three items
 
 Subjects that are downloaded with only their FA NIfTI images 
 
-.. image:: figures/fig_usage_1.png.png
+.. image:: figures/fig_usage_1.png
 
 STEP 3: Run ANTs TBSS on the data.
 =================================================================
 
-For this specific example data, use the script tractinferno_prep_ants_tbss.sh and run it in the directory it is downloaded in. 
+For this specific example data, use the :download: `script <tractinferno_prep_ants_tbss.sh>` and run it in the directory it was downloaded in. 
 
-Then, run the following ``Docker`` command, but make sure that you are using memory capacity based on the machine it is running on. ANTs registration is very memory-intensive and the antsRegistrationSyNQuick.sh process can be force killed. It is safer to use flags with the following parameters, although it might run a little slower because of single-threaded processing::
+Then run the following ``Docker`` command, but make sure you use memory capacity based on the machine it is running on. ANTs registration is very memory-intensive, and the antsRegistrationSyNQuick.sh process can be force-killed. It is safer to use flags with the following parameters, although it might run a little slower because of single-threaded processing::
 
  --cpus="1" --memory="4g" --ncpu 1 
  
@@ -158,11 +157,11 @@ Output in the terminal should look like this:
 STEP 4: Check TBSS output
 =================================================================
 
-Check the output created by the ants_tbss Docker. The out_ants_tbss_enigma_ss folder: 
+Check the output created by the ants_tbss ``Docker``. The 📁out_ants_tbss_enigma_ss folder: 
 
 .. image:: ../figures/fig_usage_3.png
 
-The most important folder is stats. Open it and make sure that you have the following::
+The most important folder is 📁stats. Open it and make sure that you have the following::
 
  FA_combined_roi_avg.csv 
  
@@ -178,17 +177,19 @@ If any of these files are missing, re-run the Docker, or debug to see what went 
 STEP 5: Run skiftiTools  
 =================================================================
 
-Rename the out_ants_tbss_enigma_ss to tbss to keep the directory structure clean. Run the following command in the directory above the tbss folder:
+Rename the out_ants_tbss_enigma_ss to tbss to keep the directory structure clean. Run the following command in the directory above the 📁tbss folder:
 
-Run::
+.. Run::
 
  docker run --rm -v $(pwd):/data -it ashjoll/skiftitools:0.1.1 --path /data --outputpath /data/results --TBSSsubfolder tbss --scalar FA --name test 
 
-To understand what each flag is doing, you can run:: 
+To understand what each flag is doing, you can run:
 
- docker run --rm ashjoll/skiftitools:0.1.1 -h 
+.. code-block:: bash
 
-The skifti data file will be in the results folder, named test_FA_Skiftidata.txt. 
+ docker run --rm ashjoll/skiftitools:0.2.0 -h 
+
+The skifti data file will be in the 📁results folder, named test_FA_Skiftidata.txt. 
  
 
 C. Starting from TBSS processed skeletonised data
@@ -199,7 +200,7 @@ STEP 1: Getting the data
 
 We created TBSS skeletons from the TractoInferno Dataset as used in Tutorial B. 
 
-Make sure to have at least the following files in the stats folder:: 
+Make sure to have at least the following files in the 📁stats folder:: 
  
  /stats/all_FA_skeletonised.nii.gz 
  
@@ -208,7 +209,7 @@ Make sure to have at least the following files in the stats folder::
 STEP 2: Create subject selection file 
 =================================================================
 
-Run make_subject_list.sh to create a text file that contains the subject IDs. 
+Run :download: `this script <make_subject_list.sh>` to create a text file that contains the subject IDs. 
 
 STEP 3: Run skiftiTools 
 =================================================================
@@ -217,6 +218,8 @@ Run the ``Docker`` command::
 
  docker run --rm -v /path/to/tbss/data/:/data ashjoll/skiftitools:0.2.0 --path /data --outputpath /data/results --TBSSsubfolder tbss --subjectsfile /data/subject_list.txt --scalars FA --name test --writemaskcoordinates Yes 
 
-To understand what each flag is doing, run::
+To understand what each flag is doing
+
+.. Run::
 
  docker run --rm ashjoll/skiftitools:0.2.0 -h 
