@@ -9,7 +9,6 @@ We recommend all first-time users to go through tutorial 1, as this provides an 
 
 .. toctree::
    :maxdepth: 1
-
     1.	Linear models, t-tests, and generalised additive (non-linear) models. <Tutorial_1>
     2.	Adjustment of p-values by threshold-free cluster enhancement (TFCE). <Tutorial_2>
     3.	Voxel-wise elastic net regression. <Tutorial_3>
