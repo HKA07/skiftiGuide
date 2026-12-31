@@ -137,7 +137,7 @@ Extract the download options for 1st three items
 
 Subjects that are downloaded with only their FA NIfTI images 
 
-.. image:: figures/fig_usage_1.png
+.. image:: ../figures/fig_usage_1.png
 
 STEP 3: Run ANTs TBSS on the data.
 =================================================================
