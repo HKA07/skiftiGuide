@@ -88,6 +88,7 @@ ls $/dwi_directory
 For loop example:
 
 .. code-block:: bash
+
  for file in $(ls ./dwi_directory) 
  do 
   sh script_fsl_dtifit_single_shell_ols.sh $file 
@@ -105,11 +106,12 @@ STEP 2. Prepare the input files for the ANTs TBSS command
 ## Example command that creates the input files for the ANTs TBSS ``docker``:
 
 .. code-block:: bash
+
  sh script_prep_ants_tbss_ols.sh 
 
 :download: `Script available here <script_prep_ants_tbss_ols.sh>`
 
-For more information on running TBSS with FSL & ANTS: TBSS Repository / FSL TBSS User Guide 
+For more information on running TBSS with FSL & ANTS: `ANTS TBSS Repository <https://github.com/trislett/ants_tbss>`_ / `FSL TBSS User Guide <https://web.mit.edu/fsl_v5.0.10/fsl/doc/wiki/TBSS(2f)UserGuide.html>`_
 
  
 
@@ -127,8 +129,10 @@ Download the shell script under Download with a shell script from `TractoInferno
 STEP 2: Organising the Tutorial 
 =================================================================
 
-Extract the download options for 1st three items::
+Extract the download options for 1st three items
+
 .. code-block:: bash
+
  cat ds003900-1.1.1.sh | grep fa.nii.gz | head -3 > ds003900-1.1.1_example_for_skiftiTools.sh 
 
 Subjects that are downloaded with only their FA NIfTI images 
@@ -158,7 +162,6 @@ Check the output created by the ants_tbss Docker. The out_ants_tbss_enigma_ss fo
 
 .. image:: ../figures/fig_usage_3.png
 
-
 The most important folder is stats. Open it and make sure that you have the following::
 
  FA_combined_roi_avg.csv 
@@ -178,6 +181,7 @@ STEP 5: Run skiftiTools
 Rename the out_ants_tbss_enigma_ss to tbss to keep the directory structure clean. Run the following command in the directory above the tbss folder:
 
 Run::
+
  docker run --rm -v $(pwd):/data -it ashjoll/skiftitools:0.1.1 --path /data --outputpath /data/results --TBSSsubfolder tbss --scalar FA --name test 
 
 To understand what each flag is doing, you can run:: 
